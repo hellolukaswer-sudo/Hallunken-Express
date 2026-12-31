@@ -1,3 +1,4 @@
+import { V } from './view.js';
 import * as THREE from 'three';
 import { canvas, canvasTex } from './textures.js';
 import { Parts } from './vehicles.js';
@@ -21,7 +22,7 @@ export class Depot {
   }
   next() { const p = this.q.pop(); if (!p) { this.cur = null; this.done = true; this.cb.done(); return; } const g = this.cur = makeParcel(p); this.scene.add(g); g.position.set(-5.2, 1.0, 3.2); this.home = new THREE.Vector3(-4.75, 1.18, 0); this.tp = this.home.clone(); g.scale.setScalar(1); this.snd.play('pick'); }
   camera(cam) { cam.position.set(-6.75, 1.78, 0); cam.lookAt(-2.6, 1.52, .0); }
-  cast(x, y, cam) { this.v2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); this.ray.setFromCamera(this.v2, cam); return this.ray; }
+  cast(x, y, cam) { this.v2.set(x / V.w * 2 - 1, 1 - y / V.h * 2); this.ray.setFromCamera(this.v2, cam); return this.ray; }
   hit(x, y, cam, list) { const h = this.cast(x, y, cam).intersectObjects(list, true)[0]; if (!h) return null; let o = h.object; while (o && !o.userData.p) o = o.parent; return o; }
   pointer(t, x, y, cam) { if (!this.cur || this.fly) return; const r = this.cast(x, y, cam), h = r.intersectObjects(this.boxes)[0]; this.hot = h ? h.object.userData.i : -1; if (t === 'down') this.drag = true; if ((t === 'move' || t === 'down') && this.drag) { const d = r.ray, k = (-4.3 - d.origin.x) / d.direction.x; this.tp.copy(d.origin).addScaledVector(d.direction, k); } if (t === 'up') { this.drag = false; if (this.hot >= 0) this.place(this.hot); else this.tp.copy(this.home); this.hot = -1; } }
   place(i) { const g = this.cur, p = g.userData.p, k = this.fill[i]++, o = this.van.slot(i, k); this.fly = { g, i, to: new THREE.Vector3(o.x + (p.d - .5) / 2, o.y + p.h / 2, o.z + (Math.random() - .5) * .04) }; p.placed = i; }
