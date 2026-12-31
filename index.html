@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Hallunken-Express</title>
+<meta name="claude:search" content="Ein 3D-Spiel für das Handy im Querformat: Pakete in den gelben Lieferwagen sortieren, durch das Johannesviertel in Halle (Saale) fahren, klingeln, Treppen steigen und Pakete an der Wohnungstür übergeben. Steuerung mit Steuerkreuz oder Tastatur. Paketbote, Kurierspiel, Fahrspiel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#14233f">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head><body>
+<div id="app"><canvas id="gl"></canvas>
+<div id="hud" hidden>
+  <div id="mapwrap"><canvas id="map" width="260" height="260"></canvas><b id="dist"></b></div>
+  <div id="task"><i id="tnum">1</i><div><b id="tname"></b><span id="taddr"></span></div></div>
+  <div id="stats"><span id="clock">08:30</span><span id="money">0,00 €</span><button id="pause" aria-label="Pause">II</button></div>
+  <div id="street"></div><div id="speed"><b>0</b> km/h</div>
+  <div id="pad" aria-label="Steuerkreuz"><i class="u"></i><i class="r"></i><i class="d"></i><i class="l"></i><s></s></div>
+  <button id="act" hidden></button><button id="b2"></button>
+</div>
+<div id="toast"></div><div id="flash"></div>
+<div id="load" class="ov" hidden><div class="clip"><h2>Tourenliste</h2><ol id="stops"></ol></div><div id="lhint"></div><div id="lcount"></div><div id="ltime"></div></div>
+<div id="bell" class="ov" hidden><div class="panel"><h2 id="baddr"></h2><div id="bnames"></div><p id="binfo"></p></div></div>
+<div id="talk" class="ov" hidden><div class="say"><b id="who"></b><p id="line"></p></div><div id="opts"></div></div>
+<div id="sign" class="ov" hidden><div class="scan"><h2>Bitte unterschreiben</h2><canvas id="sig" width="640" height="260"></canvas><div class="row"><button id="sigx" class="alt">Nochmal</button><button id="sigok">Fertig</button></div></div></div>
+<div id="title" class="ov"><div class="tl"><h1>Hallunken<br><em>Express</em></h1><p>Pakete ausliefern im Johannesviertel, Halle&nbsp;(Saale)</p><div id="prog"><i></i></div><p id="pt">Wird geladen …</p><div id="menu" hidden></div></div><small>Kartendaten © OpenStreetMap-Mitwirkende (ODbL). Straßen und Häuser sind echt, alle Personen erfunden.</small></div>
+<div id="end" class="ov" hidden><div class="panel"><h2 id="eh"></h2><div id="stars"></div><dl id="est"></dl><div class="row"><button id="eagain" class="alt">Nochmal</button><button id="enext">Weiter</button></div></div></div>
+<div id="menuP" class="ov" hidden><div class="panel"><h2>Pause</h2><button id="pgo">Weiterfahren</button><button id="psnd" class="alt">Ton: an</button><button id="pq" class="alt">Grafik: hoch</button><button id="pend" class="alt">Tour abbrechen</button><p class="help">Steuerkreuz: fahren und laufen. Rechts wischen: umsehen. Gelber Knopf: alles andere.<br>Am Computer: Pfeiltasten oder WASD, Leertaste, Umschalt, H.</p></div></div>
+<div id="fade"></div>
+<div id="turn"><div><span></span><b>Handy bitte quer nehmen</b></div></div>
+</div>
+<script type="module" src="js/main.js"></script></body></html>
